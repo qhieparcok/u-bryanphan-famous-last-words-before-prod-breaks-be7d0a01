@@ -16,6 +16,12 @@ def main() -> int:
     if not out_dir:
         print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
         return 1
+    if ENTRY != ENTRY.strip():
+        print("entry text has leading/trailing whitespace", file=sys.stderr)
+        return 1
+    if "\u00a0" in ENTRY:
+        print("entry text contains non-breaking space", file=sys.stderr)
+        return 1
     if "\n" in ENTRY or "\r" in ENTRY:
         print("entry text contains a newline", file=sys.stderr)
         return 1
